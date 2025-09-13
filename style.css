@@ -1,0 +1,903 @@
+/* ======== GLOBAL STYLES & CONTEXT ======== */
+:root {
+    --primary-cyan: #00a9ce;
+    --text-light: #ffffff;
+    --text-dark: #005a8d;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { font-size: 16px; }
+body { font-family: 'Cairo', sans-serif; min-height: 200vh; }
+.container { width: 90%; max-width: 1400px; margin: 0 auto; }
+ul { list-style: none; }
+a { text-decoration: none; color: inherit; }
+
+/* ======== HEADER ======== */
+.top-bar { background-color: #fff; color: #111; padding: 15px 0; border-bottom: 1px solid #eee; position: relative; z-index: 5; }
+.top-bar-content { display: flex; justify-content: space-between; align-items: center; }
+.top-bar-section { display: flex; align-items: center; gap: 1.5rem; }
+.logo-area { justify-content: flex-start; flex: 1; }
+.seal-area { justify-content: center; flex: 2; }
+.controls-area { justify-content: flex-end; flex: 1; }
+.SandBoxStudio { width: 50px; max-height: 50px; background: #fff; border-radius: 8px; padding: 4px; }
+.seal-logo { height: 50px; }
+.seal-text { display: flex; flex-direction: column; font-size: 0.8rem; }
+.seal-text span:last-child { font-size: 0.7rem; opacity: 0.8; }
+.contact-link { font-weight: 700; }
+.contact-link i { margin-left: 8px; }
+.language-switcher { background-color: #f0f4f7; color: var(--text-dark); border: 1px solid #cdd5da; border-radius: 20px; padding: 8px 15px; display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.9rem; transition: background-color 0.3s; }
+.language-switcher:hover { background-color: #fff; }
+.flag-icon { height: 15px; }
+.language-switcher i { font-size: 0.7rem; }
+.search-icon { font-size: 1.2rem; }
+.main-nav { height: 60vh; display: flex; align-items: flex-start; padding: 10px 0 20px 0; position: relative; overflow: hidden; }
+.navbar-bg-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+.main-nav::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 169, 206, 0.45); z-index: 2; }
+.nav-container { width: 100%; position: relative; z-index: 3; display: flex; justify-content: center; align-items: center; }
+.nav-logo-container { margin: 0 30px; }
+.nav-logo { height: 110px; }
+.nav-links { display: flex; align-items: center; }
+.nav-links > li > a { color: var(--text-light); font-size: 1.2rem; font-weight: 700; padding: 15px 20px; display: block; }
+.separator { color: rgba(255, 255, 255, 0.5); font-size: 1.2rem; padding: 0 10px; }
+.nav-links > li { position: relative; }
+.dropdown-menu { display: none; position: absolute; top: 100%; right: 0; background-color: white; border-radius: 5px; box-shadow: 0 5px 15px rgba(0,0,0,0.15); min-width: 240px; padding: 10px; opacity: 0; visibility: hidden; transform: translateY(10px); transition: all 0.3s ease; z-index: 1001; }
+.nav-links > li:hover > .dropdown-menu { display: block; opacity: 1; visibility: visible; transform: translateY(0); }
+.dropdown-menu li a { display: flex; justify-content: space-between; align-items: center; padding: 12px 15px; color: var(--text-dark); font-weight: 700; border-radius: 4px; transition: background-color 0.3s, color 0.3s; }
+.dropdown-menu li a:hover { background-color: var(--primary-cyan); color: var(--text-light); }
+.dropdown-menu li a i { font-size: 0.8rem; }
+
+/* ======== ACCESSIBILITY WIDGET (UPDATED) ======== */
+.accessibility-widget {
+    position: fixed;
+    /* This was 'right' before, for RTL 'left' is often more intuitive for a side widget */
+    left: 0; 
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: #fff;
+    box-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+    border-radius: 0 10px 10px 0;
+    z-index: 1001;
+    width: 280px; /* The full open width */
+    overflow: hidden;
+    /* ADDED: Smooth transition for opening and closing */
+    transition: width 0.4s ease, border-radius 0.4s ease;
+}
+
+.widget-header {
+    background-color: var(--primary-cyan);
+    color: var(--text-light);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer; /* So it looks clickable */
+    white-space: nowrap; /* Prevents text from wrapping during animation */
+}
+
+/* ADDED: Styles for the new "minimized" state */
+.accessibility-widget.minimized {
+    width: 60px; /* The small, icon-only width */
+    border-radius: 0 50px 50px 0; /* Makes it rounded when minimized */
+}
+
+.accessibility-widget.minimized .widget-header span {
+    display: none; /* Hide the text when minimized */
+}
+
+.accessibility-widget.minimized ul {
+    display: none; /* Hide the list of options when minimized */
+}
+
+/* Your other accessibility widget styles remain the same */
+.accessibility-widget ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.accessibility-widget li {
+    border-bottom: 1px solid #f0f0f0;
+}
+.accessibility-widget li:last-child {
+    border-bottom: none;
+}
+.accessibility-widget li a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    color: var(--text-dark);
+    font-size: 1rem;
+    text-decoration: none;
+    transition: background 0.2s;
+    white-space: nowrap; /* Prevents text from wrapping during animation */
+}
+.accessibility-widget li a:hover {
+    background: #f7f9fa;
+}
+.accessibility-widget .widget-icon {
+    font-size: 1.3rem;
+    color: var(--primary-cyan);
+    margin-left: 10px;
+}
+/* ... rest of your accessibility widget styles ... */
+
+/* ======== HERO WELCOME SECTION ======== */
+.hero-section { padding: 60px 0; background-color: #eaf6f7; }
+.hero-content { display: flex; align-items: center; gap: 40px; }
+.hero-column { flex: 1; }
+.club-identity-card { background-color: #fff; border-radius: 10px; padding: 30px; display: flex; align-items: center; gap: 25px; box-shadow: 0 5px 20px rgba(0,0,0,0.07); text-align: center; }
+.club-identity-card .logo { flex-shrink: 0; }
+.club-identity-card .logo img { width: 150px; }
+.club-identity-card .text-content { display: flex; flex-direction: column; gap: 8px; }
+.club-identity-card .title-ar { font-size: 1.8rem; color: var(--text-dark); font-weight: 700; line-height: 1.3; }
+.club-identity-card .title-en { font-size: 1rem; color: var(--text-dark); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; }
+.club-identity-card .location { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 1.2rem; font-weight: 700; color: var(--primary-cyan); margin-top: 10px; }
+.club-identity-card .divider { height: 20px; width: 2px; background-color: var(--primary-cyan); }
+.welcome-headline { font-size: 2.5rem; font-weight: 700; color: var(--primary-cyan); line-height: 1.4; margin-bottom: 25px; }
+.about-card-hero { background-color: rgba(255, 255, 255, 0.8); backdrop-filter: blur(5px); border-radius: 10px; padding: 30px; border: 1px solid rgba(255, 255, 255, 0.5); }
+.about-card-hero h3 { color: var(--text-dark); font-size: 1.5rem; margin-bottom: 15px; font-weight: 700; }
+.about-card-hero p { font-size: 1rem; line-height: 1.8; color: #343a40; }
+.about-card-hero .logo-container { text-align: center; margin-top: 20px; }
+.about-card-hero .olympic-logo { max-height: 40px; width: auto; }
+
+/* ======== MATCHES, TIMEZONE, CATEGORIES ======== */
+.matches-section { padding: 50px 0; background-color: #fff; }
+.section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+.section-header h2 { color: var(--text-dark); font-size: 2rem; }
+.carousel-nav { display: flex; align-items: center; gap: 15px; color: #6c757d; font-weight: 700; }
+.nav-arrows { display: flex; gap: 10px; }
+.arrow-btn { background-color: #e9ecef; border: none; width: 40px; height: 40px; border-radius: 50%; color: var(--text-dark); cursor: pointer; transition: background-color 0.3s; }
+.arrow-btn:hover { background-color: #d1dce5; }
+.matches-carousel { display: flex; gap: 20px; overflow-x: auto; padding-bottom: 20px; -ms-overflow-style: none; scrollbar-width: none; }
+.matches-carousel::-webkit-scrollbar { display: none; }
+.match-card { flex: 0 0 280px; background-color: var(--primary-cyan); color: var(--text-light); border-radius: 15px; padding: 20px; text-align: center; border: 3px solid white; box-shadow: 0 0 0 1px #e0e0e0; }
+.teams { display: flex; justify-content: space-around; align-items: center; margin-bottom: 15px; }
+.team img { width: 60px; }
+.vs { font-size: 1.5rem; font-weight: 700; }
+.match-details { font-size: 0.9rem; line-height: 1.6; border-top: 1px solid rgba(255, 255, 255, 0.3); border-bottom: 1px solid rgba(255, 255, 255, 0.3); padding: 15px 0; margin-bottom: 15px; }
+.match-sponsor-logo img { max-height: 25px; filter: brightness(0) invert(1); }
+.timezone-bar { background-color: #e9ecef; padding: 20px 0; color: var(--text-dark); font-weight: 700; }
+.timezone-bar .container { display: flex; justify-content: center; align-items: center; gap: 30px; font-size: 1.5rem; }
+.timer { font-size: 2.5rem; letter-spacing: 5px; }
+.categories-bar { padding: 30px 0; background-color: #fff; text-align: center; }
+.categories-bar h2 { font-size: 2.5rem; color: #343a40; text-shadow: 1px 1px 2px rgba(0,0,0,0.1); }
+
+/* --- Section: News & More --- */
+.news-section { padding: 50px 0; background-color: #f8f9fa; }
+.news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+.section-footer { display: flex; justify-content: flex-end; margin-top: 40px; }
+.info-card { background-color: #fff; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); overflow: hidden; display: flex; flex-direction: column; text-align: right; transition: transform 0.3s, box-shadow 0.3s; }
+.info-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
+.card-image { height: 200px; width: 100%; object-fit: cover; }
+.card-content { padding: 25px; display: flex; flex-direction: column; flex-grow: 1; }
+.card-content h3 { color: var(--text-dark); font-size: 1.5rem; margin-bottom: 15px; }
+.card-content p { color: #6c757d; line-height: 1.7; flex-grow: 1; margin-bottom: 20px; }
+.card-content .btn-more { background-color: var(--primary-cyan); color: var(--text-light); padding: 10px 20px; border-radius: 50px; font-weight: 700; display: inline-block; align-self: flex-start; transition: background-color 0.3s; }
+.card-content .btn-more:hover { background-color: #008aab; }
+.card-content .btn-more i { margin-right: 8px; }
+.news-card { background-color: #d1dce5; padding: 25px; }
+.news-header { display: flex; justify-content: space-between; align-items: center; color: var(--text-dark); border-bottom: 2px solid rgba(0, 90, 141, 0.2); margin-bottom: 25px; padding-bottom: 20px; }
+.news-header h2 { font-size: 2.5rem; }
+.news-header i { font-size: 3rem; opacity: 0.5; }
+.news-card h3 { color: var(--text-dark); font-size: 1.5rem; margin-bottom: 15px; }
+.news-card p { color: #6c757d; line-height: 1.7; flex-grow: 1; margin-bottom: 20px; }
+.news-card .btn-more { background-color: var(--primary-cyan); color: var(--text-light); padding: 10px 20px; border-radius: 50px; font-weight: 700; display: inline-block; align-self: flex-start; transition: background-color 0.3s; }
+.news-card .btn-more:hover { background-color: #008aab; }
+.news-card .btn-more i { margin-right: 8px; }
+
+/* --- Responsive Design for Smaller Screens --- */
+@media (max-width: 992px) {
+    .hero-content { flex-direction: column; }
+    .welcome-headline { text-align: center; }
+}
+@media (max-width: 576px) {
+    .club-identity-card { flex-direction: column; }
+    .welcome-headline { font-size: 2rem; }
+}
+
+/* ======== STORIES SECTION ======== */
+.stories-section {
+    position: relative;
+    padding: 80px 0;
+    overflow: hidden;
+}
+.stories-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('assets/صور نادي التضامن/IMG-20250821-WA0018.jpg');
+    background-size: cover;
+    background-position: center;
+    filter: blur(12px) brightness(0.8);
+    transform: scale(1.05);
+    z-index: 1;
+}
+.stories-header {
+    position: absolute;
+    top: 60px;
+    right: 5%;
+    z-index: 3;
+    margin-bottom: 0;
+}
+.stories-header h2 {
+    font-size: 3rem;
+    color: var(--text-light);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+    font-weight: 700;
+}
+.stories-carousel-wrapper {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    overflow: hidden;
+    margin-top: 80px;
+}
+.stories-carousel {
+    display: flex;
+    gap: 20px;
+    padding: 20px 0;
+    overflow-x: auto;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+.stories-carousel::-webkit-scrollbar {
+    display: none;
+}
+.story-card {
+    flex: 0 0 220px;
+    height: 350px;
+    background-color: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+.story-card:hover { transform: translateY(-5px); }
+.story-thumbnail { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; transition: opacity 0.3s ease; }
+.play-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.3); display: flex; justify-content: center; align-items: center; z-index: 3; transition: background 0.3s ease; }
+.play-overlay i { font-size: 3rem; color: #fff; opacity: 0.9; transition: opacity 0.3s ease, transform 0.3s ease; }
+.story-card:hover .play-overlay { background: rgba(0, 0, 0, 0.5); }
+.story-card:hover .play-overlay i { opacity: 1; transform: scale(1.1); }
+.story-info { position: relative; z-index: 4; background: linear-gradient(to top, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0)); padding: 20px 15px 15px; color: var(--text-light); font-size: 1.1rem; font-weight: 700; text-align: right; min-height: 80px; display: flex; align-items: flex-end; }
+.story-video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 5; display: none; background-color: #000; }
+.story-card.active .story-thumbnail,
+.story-card.active .play-overlay,
+.story-card.active .story-info { display: none; }
+.story-card.active .story-video { display: block; }
+.stories-carousel-nav {
+    position: relative;
+    z-index: 3; 
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 15px;
+    margin-top: 30px;
+    color: var(--text-light);
+    text-shadow: 0 1px 3px rgba(0,0,0,0.4);
+    font-weight: 700;
+}
+.stories-carousel-nav .nav-arrows .arrow-btn {
+    background-color: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--text-light);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    transition: background-color 0.3s, border-color 0.3s;
+}
+.stories-carousel-nav .nav-arrows .arrow-btn i {
+    transition: color 0.3s;
+}
+.stories-carousel-nav .nav-arrows .arrow-btn:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+    border-color: var(--text-light);
+}
+.stories-carousel-nav .nav-arrows .arrow-btn:hover i {
+    color: var(--primary-cyan);
+}
+@media (max-width: 768px) {
+    .stories-header { position: relative; top: auto; right: auto; padding-right: 0; text-align: center; }
+    .stories-carousel-wrapper { margin-top: 0; }
+    .stories-header h2 { font-size: 2.5rem; text-align: center; width: 100%; padding-right: 0; }
+    .story-card { flex: 0 0 180px; height: 300px; }
+    .stories-carousel-nav { justify-content: center; }
+}
+@media (max-width: 480px) {
+    .stories-header h2 { font-size: 2rem; }
+    .story-card { flex: 0 0 150px; height: 250px; border-radius: 15px; }
+}
+
+/* ======== NEW FOOTER ======== */
+.new-footer {
+    background-color: var(--primary-cyan);
+    color: var(--text-light);
+    padding: 60px 0 0 0;
+}
+.footer-main {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    padding-bottom: 40px;
+}
+.footer-column h4 {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+}
+.footer-column ul li {
+    margin-bottom: 12px;
+}
+.footer-column ul a {
+    opacity: 0.8;
+    transition: opacity 0.3s, padding-right 0.3s;
+}
+.footer-column ul a:hover {
+    opacity: 1;
+    padding-right: 5px;
+}
+.footer-social {
+    text-align: center;
+    padding-bottom: 40px;
+}
+.footer-social h4 {
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+}
+.social-icons-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+.social-icons-row a {
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+.social-icons-row a:hover {
+    background-color: var(--text-light);
+    border-color: var(--text-light);
+    color: var(--primary-cyan);
+}
+.footer-bottom hr {
+    border: none;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.2);
+    margin: 0;
+}
+.footer-bottom-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+.copyright-info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.legal-links a {
+    margin: 0 5px;
+    transition: opacity 0.3s;
+}
+.legal-links a:hover {
+    opacity: 1;
+}
+.developer-info {
+    text-align: left;
+}
+
+@media (max-width: 992px) {
+    .footer-main {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 576px) {
+    .footer-main {
+        grid-template-columns: 1fr;
+    }
+    .footer-bottom-content {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    .copyright-info {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .developer-info {
+        text-align: center;
+    }
+}
+
+/* Adjustments for developer info in footer */
+.developer-info {
+    display: flex; /* Make it a flex container */
+    align-items: center; /* Vertically align items */
+    gap: 10px; /* Space between the logo and text */
+    text-align: left; /* Keep text aligned to left for LTR reading (even in RTL layout) */
+}
+
+.developer-info .developer-logo {
+    height: 30px; /* Adjust logo height as needed */
+    width: auto;
+    filter: brightness(0) invert(1); /* Optional: if your logo isn't white, this will make it white */
+}
+
+.developer-info p {
+    margin: 0; /* Remove default paragraph margins to prevent extra space */
+}
+
+@media (max-width: 576px) {
+    .developer-info {
+        flex-direction: row; /* Keep it in a row even on small screens */
+        justify-content: center; /* Center content horizontally */
+        text-align: center; /* Center text as well */
+    }
+}
+
+/* ======== TEAM KITS SECTION ======== */
+.team-kits-section {
+    padding: 60px 0;
+    background-color: #f7f7f7;
+    position: relative;
+    overflow: hidden; /* Important for horizontal scrolling */
+}
+
+.team-kits-section .section-header,
+.awards-section .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid var(--primary-cyan);
+}
+
+.team-kits-section .section-header h2,
+.awards-section .section-header h2 {
+    color: var(--text-dark);
+    font-size: 2.2rem;
+    font-weight: 700;
+}
+
+.team-kits-section .carousel-nav,
+.awards-section .carousel-nav {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.team-kits-section .carousel-nav span,
+.awards-section .carousel-nav span {
+    font-size: 0.9rem;
+    color: #555;
+}
+
+.team-kits-section .nav-arrows,
+.awards-section .nav-arrows {
+    display: flex;
+    gap: 10px;
+}
+
+.team-kits-section .nav-arrows .arrow-btn,
+.awards-section .nav-arrows .arrow-btn {
+    background-color: var(--primary-cyan);
+    color: var(--text-light);
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.team-kits-section .nav-arrows .arrow-btn:hover,
+.awards-section .nav-arrows .arrow-btn:hover {
+    background-color: #008aab;
+}
+
+.team-kits-carousel,
+.awards-carousel {
+    display: flex;
+    gap: 30px; /* Space between cards */
+    overflow-x: auto; /* Enable horizontal scrolling */
+    padding-bottom: 20px; /* Space for scrollbar */
+    -webkit-overflow-scrolling: touch; /* Smoother scrolling on iOS */
+    scroll-behavior: smooth; /* Smooth scroll on button click */
+    scrollbar-width: none; /* Hide scrollbar for Firefox */
+}
+
+.team-kits-carousel::-webkit-scrollbar,
+.awards-carousel::-webkit-scrollbar {
+    display: none; /* Hide scrollbar for Webkit browsers */
+}
+
+.kit-card {
+    min-width: 280px; /* Minimum width for each card */
+    max-width: 300px; /* Max width to maintain design */
+    background-color: var(--text-light);
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.kit-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+}
+
+.kit-image-wrapper {
+    width: 100%;
+    height: 200px; /* Fixed height for image area */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.kit-image-wrapper img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.kit-details {
+    margin-bottom: 20px;
+}
+
+.kit-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+}
+
+.kit-description {
+    font-size: 0.95rem;
+    color: #666;
+    line-height: 1.5;
+}
+
+.kit-card .btn-more {
+    background-color: var(--primary-cyan);
+    color: var(--text-light);
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 0.3s ease;
+}
+
+.kit-card .btn-more:hover {
+    background-color: #008aab;
+}
+
+
+/* ======== AWARDS SECTION ======== */
+.awards-section {
+    padding: 60px 0;
+    background-color: var(--text-light);
+    position: relative;
+    overflow: hidden; /* Important for horizontal scrolling */
+}
+
+.awards-carousel {
+    display: flex;
+    gap: 30px; /* Space between cards */
+    overflow-x: auto; /* Enable horizontal scrolling */
+    padding-bottom: 20px; /* Space for scrollbar */
+    -webkit-overflow-scrolling: touch; /* Smoother scrolling on iOS */
+    scroll-behavior: smooth; /* Smooth scroll on button click */
+    scrollbar-width: none; /* Hide scrollbar for Firefox */
+}
+
+.awards-carousel::-webkit-scrollbar {
+    display: none; /* Hide scrollbar for Webkit browsers */
+}
+
+.award-card {
+    min-width: 180px; /* Smaller width for award cards */
+    max-width: 200px;
+    background: linear-gradient(145deg, #f0f0f0, #e0e0e0); /* Subtle gradient for depth */
+    border-radius: 15px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+    padding: 25px 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.award-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.award-trophy {
+    max-width: 100px; /* Size of the trophy image */
+    height: auto;
+    margin-bottom: 15px;
+    filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.2)); /* Add some shadow to the trophy */
+}
+
+.award-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+/* Responsive adjustments for new sections */
+@media (max-width: 768px) {
+    .team-kits-section .section-header,
+    .awards-section .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+        margin-bottom: 30px;
+    }
+
+    .team-kits-section .section-header h2,
+    .awards-section .section-header h2 {
+        font-size: 1.8rem;
+    }
+
+    .team-kits-carousel,
+    .awards-carousel {
+        padding-bottom: 15px;
+        gap: 20px;
+    }
+
+    .kit-card {
+        min-width: 250px;
+        padding: 20px;
+    }
+
+    .award-card {
+        min-width: 160px;
+        padding: 20px 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .team-kits-section .section-header h2,
+    .awards-section .section-header h2 {
+        font-size: 1.5rem;
+    }
+    .team-kits-section .carousel-nav span,
+    .awards-section .carousel-nav span {
+        font-size: 0.8rem;
+    }
+    .team-kits-section .nav-arrows .arrow-btn,
+    .awards-section .nav-arrows .arrow-btn {
+        width: 35px;
+        height: 35px;
+        font-size: 0.9rem;
+    }
+    .kit-card {
+        min-width: 220px;
+    }
+    .award-card {
+        min-width: 140px;
+    }
+    .award-trophy {
+        max-width: 80px;
+    }
+}
+
+/* ======== APP & STORE PROMO SECTION ======== */
+.app-promo-section {
+    padding: 80px 0;
+    background-color: #fff;
+}
+.promo-widgets-wrapper {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+.promo-widget {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-top: 4px solid var(--primary-cyan);
+    border-radius: 8px;
+    padding: 30px;
+    width: 100%;
+    max-width: 550px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+}
+.widget-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 25px;
+}
+.widget-title h4 {
+    color: var(--text-dark);
+    font-size: 1.8rem;
+}
+.widget-title p {
+    color: #6c757d;
+    font-size: 1rem;
+    font-weight: 700;
+}
+.widget-status {
+    text-align: left;
+    color: var(--primary-cyan);
+    font-weight: 700;
+}
+.widget-status span {
+    display: block;
+}
+.widget-content {
+    color: #343a40;
+    line-height: 1.8;
+}
+.app-content {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.app-mockup {
+    max-width: 150px;
+    height: auto;
+}
+.app-stores {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.app-stores img {
+    max-width: 160px;
+    height: auto;
+}
+
+@media (max-width: 992px) {
+    .promo-widgets-wrapper {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+@media (max-width: 576px) {
+    .app-content {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/* ======== PARTNERS SECTION ======== */
+.partners-section {
+    padding: 60px 0;
+    background-color: #fff;
+    border-top: 1px solid #e9ecef;
+}
+.section-title {
+    text-align: center;
+    font-size: 2rem;
+    color: var(--text-dark);
+    margin-bottom: 40px;
+}
+.partners-logos {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+.partners-logos img {
+    max-height: 50px;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+}
+.partners-logos img:hover {
+    opacity: 1;
+}
+
+/* ======================================================= */
+/* START: ACCESSIBILITY FUNCTION STYLES (THE FIX)          */
+/* ======================================================= */
+
+/* This will force the color inversion on the entire page */
+html.invert-colors {
+    filter: invert(100%) !important;
+    background: #000 !important;
+}
+
+/* This rule prevents images and videos from being double-inverted, so they look normal */
+html.invert-colors img,
+html.invert-colors video {
+    filter: invert(100%) !important;
+}
+
+/* This will force the contrast change on the entire page */
+html.high-contrast {
+    filter: contrast(125%) !important;
+}
+
+/* These will force the font size change on the entire page */
+html.text-large {
+    font-size: 18px !important;
+}
+html.text-xlarge {
+    font-size: 20px !important;
+}
+
+/* This is the style for the active state of the toggle switch itself */
+.toggle-switch.active {
+    background-color: #007bff; /* Or use your var(--primary-cyan) */
+}
+.toggle-switch.active::after {
+    transform: translateX(18px);
+}
+
+/* ======================================================= */
+/* END: ACCESSIBILITY FUNCTION STYLES                    */
+/* ======================================================= */
+
+/* ======== BACK TO TOP BUTTON ======== */
+.back-to-top-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 999;
+    
+    /* Appearance */
+    background-color: var(--primary-cyan);
+    color: var(--text-light);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    
+    /* Icon Alignment */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+
+    /* Visibility & Animation */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+}
+
+/* This class will be added by JavaScript to show the button */
+.back-to-top-btn.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top-btn:hover {
+    background-color: #008aab; /* A slightly darker cyan for hover */
+}
